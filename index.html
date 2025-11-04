@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cultura Fest 2025</title>
+
+  <!-- CSS (carpeta Css con C mayúscula) -->
+  <link rel="stylesheet" href="Css/css/estilo.css" />
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- NAV -->
+  <header class="navbar">
+    <div class="logo">
+      <a href="index.html">
+        <img src="Css/Imagenes/Logoculturafest-01.png" alt="Logo Cultura Fest">
+      </a>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" class="active">Inicio</a>
+      <a href="Css/paginas/nosotros.html">Nosotros</a>
+      <a href="Css/paginas/eventos.html">Eventos</a>
+      <a href="Css/paginas/logistica.html">Logística</a>
+      <a href="Css/paginas/entradas.html">Entradas</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <h1 class="title-pink">Cultura Fest 2025</h1>
+      <p class="subtitle">El Festival Internacional de música Pop que celebra la diversidad cultural a través de la música.</p>
+    </div>
+
+    <div class="hero-right">
+      <h3 class="location">Visítanos en <span>Medellín - Colombia</span></h3>
+      <p class="fecha">Del 8 al 10 de agosto</p>
+      <a class="btn" href="Css/paginas/entradas.html">Compra ya</a>
+    </div>
+  </section>
+
+  <!-- CARDS -->
+  <section class="cards-section">
+    <div class="cards-container">
+      <div class="card">
+        <img src="Css/Imagenes/imagen-1..png" alt="Novedades">
+        <h3>Novedades</h3>
+        <a href="https://h13n.com/origen-fest-2025-de-medellin-la-cultura-en-ciudad/" target="_blank" rel="noopener noreferrer">
+          <button>Ver más</button>
+        </a>
+      </div>
+
+      <div class="card">
+        <img src="Css/Imagenes/imagen-2..png" alt="Festivales">
+        <h3>Festivales</h3>
+        <a href="https://youtu.be/hdiQSr338sc?si=AHvZZ9JoitPJVfVk" target="_blank" rel="noopener noreferrer">
+          <button>Ver más</button>
+        </a>
+      </div>
+
+      <div class="card">
+        <img src="Css/Imagenes/imagen-3-.png" alt="Artistas">
+        <h3>Artistas</h3>
+        <a href="https://www.elcolombiano.com/cultura/medellin-urbana-fest-2025-programacion-PP28052841" target="_blank" rel="noopener noreferrer">
+          <button>Ver más</button>
+        </a>
+      </div>
+
+      <div class="card">
+        <img src="Css/Imagenes/imagen-4-..png" alt="Programación">
+        <h3>Programación</h3>
+        <a href="https://www.elespectador.com/colombia/cundinamarca/cundinamarca-fest-2025-un-viaje-de-cuatro-dias-al-corazon-cultural-de-la-region/" target="_blank" rel="noopener noreferrer">
+          <button>Ver más</button>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPONSORS -->
+  <div class="sponsors-wrap">
+    <div class="sponsors-pill">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Spotify_icon.svg" alt="Spotify">
+      <img src="Css/Imagenes/logomtv.png" alt="MTV">
+      <div class="hatsu-text">HATSU</div>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg" alt="Adidas">
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-logo">
+        <img src="Css/Imagenes/Logoculturafest-01.png" alt="Logo Cultura Fest">
+      </div>
+
+      <div class="footer-info">
+        <a href="#">Contáctanos</a>
+        <a href="#">Términos y condiciones</a>
+        <a href="#">Política de privacidad</a>
+        <a href="#">SIC</a>
+        <p class="mail">festivalculturafest@gmail.com</p>
+      </div>
+
+      <div class="footer-social">
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Facebook"></a>
+        <a href="#" aria-label="X">
+          <img src="Css/Imagenes/X.png" alt="X">
+        </a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube"></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      menuToggle.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

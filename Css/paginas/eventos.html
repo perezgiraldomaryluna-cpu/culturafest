@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eventos | Cultura Fest 2025</title>
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="/Css/css/estilo.css" />
+  <!-- Fuente -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Ajustes mínimos para el recuadro y el menú (no rompen tu CSS) -->
+  <style>
+    /* ===== RECUADRO AZUL ===== */
+    .section-box{
+      width:100%; max-width:1200px;
+      margin:clamp(24px,5vw,60px) auto;
+      padding:clamp(30px,5vw,70px) clamp(26px,4vw,60px);
+      background:linear-gradient(180deg,var(--blue-1),var(--blue-2));
+      border-radius:clamp(28px,5vw,56px);
+      box-shadow:0 10px 26px rgba(0,0,0,.12);
+      color:#fff; font-weight:700; line-height:1.6;
+      font-size:clamp(1rem,1.9vw,1.3rem);
+    }
+    .section-box b, .section-box strong{color:#fff9c4; font-weight:900;}
+    .section-box ul{list-style:none; padding:0; margin-top:1rem;}
+    .section-box li{margin-bottom:.7rem;}
+
+    .title-pink{
+      text-align:left; font-weight:900; letter-spacing:.5px;
+      color:var(--pink); text-shadow:0 2px 0 #ffd7ef; line-height:1.03;
+      font-size:clamp(2.4rem,7vw,5rem);
+      margin:clamp(24px,5vw,40px) auto 0;
+      width:100%; max-width:1200px; padding-inline:var(--gutter);
+    }
+
+   
+    .menu-toggle{display:none; flex-direction:column; gap:6px; cursor:pointer;}
+    .menu-toggle span{width:26px; height:3px; background:#fff; border-radius:3px; display:block;}
+    body.noscroll{overflow:hidden;}
+
+    
+    @media (max-width: 768px){
+      .menu-toggle{display:flex;}
+      .nav-links{
+        display:none; position:fixed; right:16px;
+        top:calc(var(--nav-h) + 10px);
+        background:linear-gradient(180deg,var(--blue-1),var(--blue-2));
+        padding:12px; border-radius:12px; width:240px;
+        box-shadow:0 10px 30px rgba(0,0,0,.2); z-index:99;
+        flex-direction:column; gap:10px;
+      }
+      .nav-links.active{display:flex;}
+      .title-pink{text-align:center; font-size:clamp(2rem,8vw,3.4rem);}
+      .section-box{padding:clamp(22px,6vw,40px); border-radius:clamp(22px,8vw,40px);}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar" role="banner">
+    <div class="logo">
+      <a href="../../index.html">
+        <img src="/Css/Imagenes/Logoculturafest-01.png" alt="Logo Cultura Fest">
+      </a>
+    </div>
+
+    <!-- Botón hamburguesa accesible -->
+    <button id="menuBtn" class="menu-toggle" aria-label="Abrir menú" aria-controls="navLinks" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks" role="navigation">
+      <a href="../../index.html">Inicio</a>
+      <a href="/Css/paginas/nosotros.html">Nosotros</a>
+      <a href="/Css/paginas/eventos.html">Eventos</a>
+      <a href="/Css/paginas/logistica.html">Logistica</a>
+      <a href="/Css/paginas/entradas.html" class="active">Entradas</a>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="page-content">
+    <h1 class="title-pink">Eventos</h1>
+
+    <section class="section-box">
+      <p>
+        Este año, Cultura Fest llega con una programación llena de energía y talento internacional.
+        Disfruta de tres días de conciertos, exposiciones, talleres y muestras artísticas en los escenarios más coloridos del festival.
+      </p>
+
+      <ul>
+        <li><b>Música:</b> artistas internacionales en vivo, ritmos del mundo y fusiones innovadoras.</li>
+        <li><b>Arte y diseño:</b> exposiciones interactivas y performances visuales.</li>
+        <li><b>Cine y teatro:</b> proyecciones culturales y presentaciones de compañías emergentes.</li>
+      </ul>
+
+      <p><b>Fechas:</b> del 10 al 12 de septiembre de 2026, en Medellín, Colombia.</p>
+      <p>No te pierdas la cuenta regresiva hacia la experiencia cultural más esperada del año.</p>
+      <p>Revive las mejores ediciones pasadas en nuestra galería multimedia y prepárate para lo que viene.</p>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-logo">
+        <img src="/Css/Imagenes/Logoculturafest-01.png" alt="Logo Cultura Fest">
+      </div>
+      <div class="footer-info">
+        <a href="#">Contáctanos</a>
+        <a href="#">Términos y condiciones</a>
+        <a href="#">Política de privacidad</a>
+        <p class="mail">festivalculturafest@gmail.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS del menú hamburguesa (accesible y robusto) -->
+  <script>
+    (function () {
+      const btn = document.getElementById('menuBtn');
+      const nav = document.getElementById('navLinks');
+
+      if (!btn || !nav) return;
+
+      function toggleMenu(force) {
+        const isOpen = typeof force === 'boolean' ? force : !nav.classList.contains('active');
+        nav.classList.toggle('active', isOpen);
+        btn.setAttribute('aria-expanded', String(isOpen));
+        document.body.classList.toggle('noscroll', isOpen);
+      }
+
+      btn.addEventListener('click', () => toggleMenu());
+
+      // Cerrar al hacer clic en cualquier enlace
+      nav.addEventListener('click', (e) => {
+        if (e.target.tagName === 'A') toggleMenu(false);
+      });
+
+      // Cerrar con Escape y al hacer clic fuera
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') toggleMenu(false);
+      });
+      document.addEventListener('click', (e) => {
+        if (!nav.contains(e.target) && !btn.contains(e.target)) toggleMenu(false);
+      });
+
+      // Reset al pasar a desktop
+      const mq = window.matchMedia('(min-width: 769px)');
+      function handleResize(e){ if (e.matches) toggleMenu(false); }
+      mq.addEventListener ? mq.addEventListener('change', handleResize)
+                          : mq.addListener(handleResize);
+    })();
+  </script>
+</body>
+</html>

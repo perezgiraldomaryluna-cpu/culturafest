@@ -1,0 +1,311 @@
+
+/* --------------------------
+   1) RESET BÁSICO
+--------------------------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  color: #111;              /* texto general */
+}
+img { max-width: 100%; height: auto; display: block; }
+
+/* --------------------------
+   2) VARIABLES SENCILLAS
+--------------------------- */
+:root{
+  --blue-1: #5864ff;
+  --blue-2: #6e79ff;
+  --cream:  #fff9c4;
+  --rose:   #ff4fc0;   
+  --wine:   #c33a3a;  
+  --pill:   #c85b5b;  
+
+  --container: 1200px; /* ancho de contenido */
+  --gutter: 24px;      /* padding lateral */
+  --radius: 56px;      /* bordes redondeados */
+  --nav-h: 120px;      /* altura */
+}
+
+
+/* Contenedor centrado */
+.wrapper {
+  width: min(var(--container), 100%);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* NAVBAR FIJO */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding-inline: var(--gutter);
+  color: #fff;
+  background: linear-gradient(90deg, var(--blue-1), var(--blue-2));
+  border-bottom-left-radius: var(--radius);
+  border-bottom-right-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(30,30,80,.14);
+  z-index: 100;
+}
+
+/* espacio para el header fijo */
+body { padding-top: var(--nav-h); }
+
+.logo img {
+  height: calc(var(--nav-h) - 32px);
+  width: auto;
+  transition: transform .25s;
+}
+.logo img:hover { transform: scale(1.05); }
+
+.nav-links { display: flex; gap: 1.5rem; align-items: center; }
+.nav-links a {
+  color: #fff; text-decoration: none; font-weight: 700; opacity: .95; transition: .2s;
+}
+.nav-links a:hover, .nav-links a.active { opacity: 1; }
+
+/* Botón hamburguesa (móvil) */
+.menu-toggle { display: none; flex-direction: column; gap: 4px; cursor: pointer; }
+.menu-toggle span { width: 26px; height: 4px; background: #fff; border-radius: 6px; }
+
+/* Navbar en móviles: más bajito y menú desplegable */
+@media (max-width: 768px){
+  :root { --nav-h: 92px; }
+
+  .nav-links{
+    display: none;
+    position: absolute; top: calc(var(--nav-h) - 4px); right: 12px;
+    width: 220px; padding: 12px; border-radius: 12px;
+    background: linear-gradient(180deg, var(--blue-1), var(--blue-2));
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+    flex-direction: column; gap: 10px;
+  }
+  .nav-links.active { display: flex; }
+  .menu-toggle { display: flex; }
+}
+
+/* HERO CENTRADO A CUALQUIER ZOOM */
+section.hero {
+  /* ancho centrado de la sección */
+  width: min(var(--container), 100%);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+
+  /* layout */
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(320px, 420px);
+  align-items: center;
+  column-gap: 3rem;
+
+  /* aspecto */
+  background: #fff; color: #111;
+  padding-top: 24px;         /* ya compensamos el navbar con body */
+  padding-bottom: 24px;
+}
+
+/* columna izquierda (título + subtítulo) */
+.hero-left { min-width: 0; }
+.title-pink{
+  margin: 0 0 .4rem 0;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1.05; font-weight: 900;
+  color: var(--rose);
+  text-shadow: 0 2px 0 #ffd7ef;
+  text-align: left;
+}
+.subtitle{
+  max-width: 56ch;
+  font-size: 1.05rem; font-weight: 700; color: #b0282f;
+  text-align: left;
+}
+
+/* columna derecha (ciudad, fecha y botón) */
+.hero-right{
+  justify-self: end;
+  display: flex; flex-direction: column; gap: .5rem;
+  text-align: left;
+  background: #fff;
+  border-radius: 28px;
+  padding: 24px 30px;
+}
+.location{
+  font-weight: 700; color: #000;
+  letter-spacing: .32rem; text-transform: uppercase; font-size: 1.05rem;
+}
+.location span{
+  display: block; text-transform: none; letter-spacing: 0;
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  font-weight: 900; color: var(--wine);
+}
+.fecha{
+  font-size: 1rem; letter-spacing: .42rem; font-weight: 600; color: #222;
+}
+.btn{
+  display: inline-block; margin-top: .6rem;
+  background: var(--pill); color: #fff; border: 0; border-radius: 22px;
+  padding: .5rem 1.1rem; font-weight: 700; box-shadow: 0 10px 22px rgba(0,0,0,.18);
+  transition: transform .2s, background .25s;
+}
+.btn:hover{ background:#a84444; transform: translateY(-2px); }
+
+/* Hero en una columna (tablet/móvil) */
+@media (max-width: 900px){
+  section.hero { grid-template-columns: 1fr; row-gap: 1.2rem; text-align: center; }
+  .title-pink, .subtitle { text-align: center; }
+  .hero-right { justify-self: center; text-align: center; width: min(92%, 420px); }
+  .fecha { letter-spacing: .26rem; }
+}
+
+/* CARDS EN “PASTILLA” AZUL */
+.cards-section { padding: 32px 0; }
+.cards-container{
+  /* pastilla azul centrada */
+  width: min(calc(var(--container) - 80px), 100%);
+  margin-inline: auto;
+  padding: 24px 20px 28px;
+  background: linear-gradient(90deg, var(--blue-1), var(--blue-2));
+  border-radius: 48px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.16);
+
+  /* grid de tarjetas */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+/* tarjeta */
+.cards-container .card{
+  background: #fff;
+  border: 14px solid #fff;     /* marco blanco */
+  border-radius: 28px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 14px 26px rgba(0,0,0,.10);
+  transition: transform .18s, box-shadow .18s;
+}
+.cards-container .card:hover{ transform: translateY(-5px); box-shadow: 0 22px 40px rgba(30,40,80,.12); }
+.cards-container .card img{ height: 196px; object-fit: cover; border-radius: 20px; margin-bottom: 12px; }
+.cards-container .card h3{ font-size: 1.2rem; font-weight: 800; color: #222; margin: 4px 0 8px; }
+.cards-container .card p{ font-size: .95rem; color: #555; margin-bottom: 10px; }
+.cards-container .card button{
+  background: #2d3d8e; color: #fff; border: 0; border-radius: 999px;
+  padding: .55rem 1.2rem; font-weight: 800; cursor: pointer;
+  box-shadow: 0 8px 16px rgba(45,61,142,.22);
+  transition: transform .18s, background .2s;
+}
+.cards-container .card button:hover{ background: #3a4cc0; transform: translateY(-2px); }
+
+/* Grid más compacto en móviles */
+@media (max-width: 768px){ .cards-container{ grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px){ .cards-container{ grid-template-columns: 1fr; } }
+
+/* SPONSORS BANNER CREMA */
+.sponsors-wrap { padding: 48px 0 32px; display: flex; justify-content: center; }
+.sponsors-pill{
+  width: min(var(--container), 100%);
+  margin-inline: auto;
+  background: #fff9c4;
+  border-radius: 90px;
+  padding: 3rem 5rem;
+  display: flex; align-items: center; justify-content: center; gap: 5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,.12);
+}
+.sponsors-pill img{ height: 100px; width: auto; }
+.hatsu-text{ font-weight: 900; font-size: 3rem; letter-spacing: 2px; color: #111; }
+
+@media (max-width: 768px){
+  .sponsors-pill{ flex-wrap: wrap; gap: 2rem; padding: 2rem; border-radius: 70px; }
+  .sponsors-pill img{ height: 70px; }
+  .hatsu-text{ font-size: 2rem; }
+}
+
+/* FOOTER */
+.footer{
+  background: linear-gradient(180deg, var(--blue-1), var(--blue-2));
+  color: #fff;
+  padding: 3.5rem 2rem;
+  border-top-left-radius: 48px;
+  border-top-right-radius: 48px;
+}
+.footer-container{
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 3rem; flex-wrap: nowrap;
+}
+.footer-logo img{ height: 160px; width: auto; transform: translateY(-10px); transition: transform .25s; }
+.footer-logo img:hover{ transform: translateY(-10px) scale(1.05); }
+
+.footer-info{ text-align: center; flex: 1; }
+.footer-info h2{ font-weight: 800; font-size: 1.6rem; letter-spacing: 2px; margin-bottom: .8rem; }
+.footer-info a{
+  display: block; color: rgba(255,255,255,.95); text-decoration: none;
+  margin: .35rem 0; font-weight: 500; transition: .2s;
+}
+.footer-info a:hover{ color: var(--cream); }
+
+.mail{
+  background: var(--rose);
+  display: inline-block;
+  margin-top: 1rem;
+  padding: .6rem 1.4rem;
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(255,79,192,.14);
+}
+
+.footer-social{ display: flex; gap: 1rem; }
+.footer-social img{
+  height: 56px; width: 56px; border-radius: 50%;
+  background: #fff; padding: 6px; box-shadow: 0 8px 20px rgba(0,0,0,.15);
+  transition: transform .25s;
+}
+.footer-social img:hover{ transform: scale(1.15); }
+
+/* Footer apilado en móvil */
+@media (max-width: 768px){
+  .footer-container{ flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; }
+  .footer-logo img{ height: 120px; transform: none; }
+  .footer-social img{ height: 44px; width: 44px; }
+}
+
+/* =========================================================
+   8) PÁGINAS INTERNAS (clases cf-*)
+   Reutilizan el mismo ancho, tipografía y colores.
+========================================================= */
+:root{
+  --cf-blue-1: var(--blue-1);
+  --cf-blue-2: var(--blue-2);
+  --cf-pink:   var(--rose);
+}
+.cf-container { width: min(1280px, 100%); margin-inline: auto; padding-inline: clamp(16px, 5vw, 40px); }
+
+.cf-title{
+  font-weight: 900; letter-spacing: .4px; line-height: 1.03;
+  color: var(--cf-pink); text-shadow: 0 2px 0 #ffd7ef;
+  font-size: clamp(2.4rem, 7vw, 5.2rem);
+  margin: 24px auto;
+}
+
+.cf-bubble{
+  width: min(1280px, 100%); margin: 0 auto 48px;
+  padding: clamp(22px, 4.2vw, 48px);
+  color: #fff;
+  background: linear-gradient(180deg, var(--cf-blue-1), var(--cf-blue-2));
+  border-radius: clamp(26px, 5.6vw, 52px);
+  box-shadow: 0 14px 28px rgba(0,0,0,.12);
+}
+.cf-bubble p{ font-weight: 800; line-height: 1.55; font-size: clamp(1.05rem, 2.1vw, 1.6rem); }
+.cf-bubble p + p { margin-top: clamp(10px, 1.8vw, 16px); }
+
+.section-box{
+  width: min(1200px, 100%); margin: 32px auto;
+  padding: clamp(28px, 5vw, 60px);
+  color: #fff; line-height: 1.6; font-weight: 700; font-size: clamp(1rem, 1.9vw, 1.3rem);
+  background: linear-gradient(180deg, var(--blue-1), var(--blue-2));
+  border-radius: clamp(28px, 5vw, 56px);
+  box-shadow: 0 10px 26px rgba(0,0,0,.12);
+}
+.section-box strong{ font-weight: 900; color: var(--cream); }
